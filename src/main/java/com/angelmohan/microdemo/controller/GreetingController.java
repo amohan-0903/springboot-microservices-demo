@@ -5,7 +5,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import java.util.Map;
 
 @RestController
@@ -18,7 +17,7 @@ public class GreetingController {
     }
 
     @GetMapping("/greet/{name}")
-    public ResponseEntity<Map<String, String>> greet(@PathVariable String name) {
+    public ResponseEntity<Map<String, String>> greet(@PathVariable("name") String name) {
         return ResponseEntity.ok(Map.of("message", "Hello, " + name + "!"));
     }
 }
