@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+spring:
+  application:
+    name: microdemo
+
+# Set basic auth user/pass via env in prod; defaults used for dev
+app:
+  security:
+    user: ${APP_USER:demo}
+    pass: ${APP_PASS:demo}
